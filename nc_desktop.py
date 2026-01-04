@@ -562,6 +562,8 @@ def main() -> int:
     # Helps Tk on macOS find correct working dir
     os.chdir(Path(__file__).resolve().parent)
 
+    print("Launching NetCDF Viewer/Editor… (a window should open)")
+
     root = tk.Tk()
 
     # Use ttk theme (simple desktop look)
@@ -572,6 +574,16 @@ def main() -> int:
         pass
 
     App(root)
+
+    # On macOS the window can open behind other apps; try to bring it forward.
+    try:
+        root.update_idletasks()
+        root.lift()
+        root.focus_force()
+        root.attributes("-topmost", True)
+        root.after(250, lambda: root.attributes("-topmost", False))
+    except Exception:
+        pass
     root.mainloop()
     return 0
 
